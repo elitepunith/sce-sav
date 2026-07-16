@@ -1,0 +1,14 @@
+{
+  "name": "sce-sav",
+  "short_name": "sce-sav",
+  "description": "A screensaver that cycles photos and quotes",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0a0c",
+  "theme_color": "#0a0a0c",
+  "icons": [
+    { "src": "https://static.vecteezy.com/system/resources/previews/046/892/276/non_2x/illustration-of-cute-anime-girl-character-for-design-inspiration-vector.jpg", "sizes": "192x192", "type": "image/jpeg" }
+  ]
+}

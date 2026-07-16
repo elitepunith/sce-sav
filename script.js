@@ -1,3 +1,9 @@
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
 const layerOne = document.getElementById('layerA');
 const layerTwo = document.getElementById('layerB');
 const quoteEl = document.getElementById('quoteText');
@@ -21,8 +27,9 @@ const backupQuotes = [
 
 function nextImageUrl() {
   const seed = Math.floor(Math.random() * 100000);
-  const w = window.innerWidth;
-  const h = window.innerHeight;
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.round(window.innerWidth * ratio);
+  const h = Math.round(window.innerHeight * ratio);
   return `https://picsum.photos/seed/${seed}/${w}/${h}`;
 }
 

@@ -36,8 +36,8 @@ html, body{
 
 .clock{
   position: fixed;
-  top: 28px;
-  right: 32px;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
   font-size: 14px;
   letter-spacing: 0.08em;
   color: var(--ink-dim);
@@ -50,14 +50,14 @@ html, body{
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 12vw;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
   text-align: center;
 }
 
 .quote-mark{
   font-family: 'Fraunces', serif;
   font-weight: 300;
-  font-size: 5rem;
+  font-size: clamp(2.6rem, 8vw, 5rem);
   line-height: 0;
   color: var(--accent);
   opacity: 0.55;
@@ -70,13 +70,14 @@ blockquote{
   font-family: 'Fraunces', serif;
   font-style: italic;
   font-weight: 500;
-  font-size: clamp(1.6rem, 3.4vw, 3.1rem);
+  font-size: clamp(1.35rem, 5.2vw, 3.1rem);
   line-height: 1.35;
   color: var(--ink);
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 900ms ease, transform 900ms ease;
   text-shadow: 0 2px 24px rgba(0,0,0,0.45);
+  max-width: 60ch;
 }
 
 blockquote.is-shown{
@@ -102,7 +103,18 @@ cite::before{ content: "— "; }
 
 @media (max-width: 640px){
   .clock{ font-size: 12px; }
-  .quote-mark{ font-size: 3.4rem; }
+  cite{ font-size: 0.8rem; }
+}
+
+@media (max-width: 420px){
+  .quote-mark{ margin-bottom: 10px; }
+  blockquote{ line-height: 1.3; }
+}
+
+@media (max-height: 420px) and (orientation: landscape){
+  .quote-mark{ font-size: 2.2rem; margin-bottom: 6px; }
+  blockquote{ font-size: clamp(1.1rem, 4vw, 1.8rem); }
+  cite{ margin-top: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce){

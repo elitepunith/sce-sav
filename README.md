@@ -12,6 +12,8 @@
  1. random bg very 5 sec ;
  2. random quotes using api ;
  3. showing time too ;
+ 4. mobile responsive ;
+ 5. you can install it ;
 
  ### Preview 
 

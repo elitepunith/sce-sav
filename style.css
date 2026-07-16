@@ -1,10 +1,9 @@
 :root{
-  --accent: #e8b04b;        
-  --ink: #f5f2ea;            
+  --accent: #e8b04b;
+  --ink: #f5f2ea;
   --ink-dim: rgba(245,242,234,0.62);
   --scrim-top: rgba(10,10,12,0.15);
   --scrim-bottom: rgba(8,8,10,0.75);
-  --fade-ms: 1400ms;
 }
 
 * { box-sizing: border-box; }
@@ -17,23 +16,16 @@ html, body{
   font-family: 'Space Grotesk', sans-serif;
 }
 
-
 .bg-layer{
   position: fixed;
   inset: 0;
   background-size: cover;
   background-position: center;
   opacity: 0;
-  transition: opacity var(--fade-ms) ease-in-out;
-  animation: slowZoom 16s ease-in-out infinite alternate;
+  transition: opacity 1800ms ease-in-out;
 }
 
 .bg-layer.is-visible{ opacity: 1; }
-
-@keyframes slowZoom{
-  from{ transform: scale(1); }
-  to{ transform: scale(1.08); }
-}
 
 .scrim{
   position: fixed;
@@ -41,17 +33,6 @@ html, body{
   background: linear-gradient(to bottom, var(--scrim-top) 0%, transparent 35%, var(--scrim-bottom) 100%);
   pointer-events: none;
 }
-
-.brand{
-  position: fixed;
-  top: 28px;
-  left: 32px;
-  font-size: 14px;
-  letter-spacing: 0.14em;
-  color: var(--ink-dim);
-  text-transform: uppercase;
-}
-.brand span{ color: var(--accent); }
 
 .clock{
   position: fixed;
@@ -103,24 +84,6 @@ blockquote.is-shown{
   transform: translateY(0);
 }
 
-.quote-wrap{
-  display: inline-block;
-  position: relative;
-  padding-bottom: 20px;
-}
-.quote-wrap::after{
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 0%;
-  height: 2px;
-  background: var(--accent);
-  transform: translateX(-50%);
-  transition: width 900ms ease 250ms;
-}
-.quote-wrap.is-shown::after{ width: 46%; }
-
 cite{
   display: block;
   margin-top: 22px;
@@ -130,43 +93,18 @@ cite{
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-dim);
+  opacity: 0;
+  transition: opacity 900ms ease;
 }
+
+cite.is-shown{ opacity: 1; }
 cite::before{ content: "— "; }
 
-.progress-rail{
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  height: 3px;
-  width: 100%;
-  background: rgba(255,255,255,0.08);
-}
-.progress-fill{
-  height: 100%;
-  width: 0%;
-  background: var(--accent);
-}
-
-.progress-fill.is-running{
-  animation: fillBar 5000ms linear forwards;
-}
-@keyframes fillBar{ from{ width: 0%; } to{ width: 100%; } }
-
-.credit{
-  position: fixed;
-  bottom: 16px;
-  right: 20px;
-  font-size: 11px;
-  color: rgba(245,242,234,0.35);
-  letter-spacing: 0.04em;
-}
-
 @media (max-width: 640px){
-  .brand, .clock{ font-size: 12px; }
+  .clock{ font-size: 12px; }
   .quote-mark{ font-size: 3.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce){
-  .bg-layer{ animation: none; }
   blockquote{ transition: opacity 300ms ease; }
 }
